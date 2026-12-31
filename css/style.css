@@ -18,3 +18,38 @@
 @media(max-width:680px){.wrap{width:calc(100% - 40px)}.header{height:72px;padding:0 20px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:71px;left:0;right:0;padding:24px 22px 28px;background:#0c0e15;flex-direction:column;align-items:stretch;gap:22px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.nav .nav-cta{text-align:center}.hero{grid-template-columns:1fr;padding:75px 0 82px;min-height:auto}.hero h1{font-size:clamp(65px,14vw,94px)}.hero-intro{font-size:14px}.hero-foot{margin-top:43px;gap:17px;flex-wrap:wrap}.hero-art{height:370px;transform:none;margin-top:20px}.core{transform:scale(.78) rotate(-13deg)}.orbital.one{width:330px}.orbital.two{height:360px}.orbital.three{width:380px}.art-caption.top{top:25px}.art-caption.bottom{bottom:35px}.scroll-cue{bottom:18px}.section{padding:85px 0}.section-head{margin-bottom:35px}.intro-grid,.two-col,.contact-layout{grid-template-columns:1fr;gap:25px}.intro-grid h2{font-size:clamp(43px,10vw,64px)}.intro-copy .lead{font-size:18px}.service-grid{grid-template-columns:1fr 1fr}.service-card,.service-card:nth-child(4),.service-card:nth-child(5){grid-column:span 1;min-height:320px;padding:17px}.service-card:last-child{grid-column:span 2}.card-graphic{height:90px}.work-grid,.project-detail-grid{grid-template-columns:1fr}.artwork,.project-detail-grid .artwork{height:330px}.hotel-copy strong{font-size:53px}.process-grid,.principles{grid-template-columns:1fr 1fr;row-gap:35px}.cta-panel{padding:30px 22px}.cta-content{display:block;padding:38px 0}.cta-content p{margin:24px 0}.page-hero{padding:90px 0 70px;min-height:420px}.page-hero .display{font-size:clamp(48px,12vw,76px)}.page-body{padding:65px 0}.service-detail{grid-template-columns:40px 1fr;gap:14px}.service-detail p{grid-column:2}.service-detail .detail-tags{grid-column:2}.footer{padding:22px 0;gap:18px;flex-wrap:wrap}.footer-note{display:none}}
 @media(max-width:420px){.service-grid,.process-grid,.principles{grid-template-columns:1fr}.service-card,.service-card:nth-child(4),.service-card:nth-child(5),.service-card:last-child{grid-column:span 1;min-height:270px}.artwork{height:285px}.hero-foot{flex-direction:column}.section-head p{max-width:130px;text-align:right}.contact-box{padding:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+
+/* MESAGIRIX visual direction v5 */
+:root{--acid:#c9f27a;--violet:#9b8dff}
+body{background:radial-gradient(ellipse at 72% 12%,#27214b55,transparent 34%),#07080d}
+.header{height:82px;background:#080910d9}
+.hero{min-height:790px;grid-template-columns:1fr 1.05fr}
+.hero h1{font-size:clamp(72px,8.4vw,120px);letter-spacing:-.095em}
+.hero-visual{height:610px;perspective:1000px}
+.visual-halo{width:470px;height:470px;background:radial-gradient(circle,#7771ff55,#426caa20 35%,transparent 70%);animation:halo-pulse 7s ease-in-out infinite}
+.visual-grid{inset:4% -8%;transform:perspective(700px) rotateX(56deg) rotateZ(-18deg) scale(1.25);background-size:34px 34px;animation:grid-drift 22s linear infinite}
+.orbit-a{width:510px;height:225px;animation:orbit-spin 22s linear infinite}
+.orbit-b{width:380px;height:500px;animation:orbit-spin 30s linear infinite reverse}
+.orbit-c{width:560px;height:330px;animation:orbit-spin 38s linear infinite}
+.crystal{width:250px;height:285px;filter:drop-shadow(0 30px 65px #6e65ff44);animation:crystal-float 7s ease-in-out infinite,crystal-turn 16s ease-in-out infinite}
+.crystal:after{content:"";position:absolute;inset:8% -12%;border:1px solid #a9a1ff30;clip-path:polygon(50% 0,100% 25%,85% 100%,15% 100%,0 25%);transform:rotate(16deg)}
+.crystal-m{font-size:160px}
+.float-label{backdrop-filter:blur(14px);box-shadow:0 15px 50px #0008}
+.expertise-card{min-height:330px;background:linear-gradient(145deg,#191b2b,#0c0e16)}
+.expertise-card:after{content:"";position:absolute;inset:auto -15% -70% -15%;height:150px;background:radial-gradient(ellipse,#8178ff38,transparent 70%);opacity:0;transition:.5s}
+.expertise-card:hover:after{opacity:1}
+.service-glyph{width:78px;height:78px;border:1px solid #aaa3ff55;border-radius:22px;justify-content:center;background:linear-gradient(145deg,#252544,#10131d);box-shadow:inset 0 0 35px #9389ff20,0 0 35px #8276ff18;transform:rotate(-8deg);transition:.45s}
+.expertise-card:hover .service-glyph{transform:rotate(0) scale(1.1);box-shadow:0 0 38px #8276ff38}
+.project-art{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.project:hover .project-art{transform:translateY(-5px)}
+.stay-sun{animation:sun-glow 5s ease-in-out infinite}
+.brand-orb{animation:orb-breathe 7s ease-in-out infinite}
+.contact-panel{background:radial-gradient(ellipse at 80% 20%,#5b51a044,transparent 42%),linear-gradient(120deg,#171827,#0d101b 68%,#15172a)}
+@keyframes halo-pulse{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.12);opacity:1}}
+@keyframes grid-drift{0%{background-position:0 0}100%{background-position:68px 68px}}
+@keyframes orbit-spin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes crystal-turn{0%,100%{filter:drop-shadow(0 30px 65px #6e65ff44)}50%{filter:drop-shadow(0 35px 75px #6bbaff55)}}
+@keyframes sun-glow{0%,100%{box-shadow:0 0 65px #f0d7b233}50%{box-shadow:0 0 110px #f0d7b288}}
+@keyframes orb-breathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.07)}}
+@media(max-width:700px){.hero{min-height:auto}.hero-visual{height:410px}.visual-halo{width:320px;height:320px}.orbit-a{width:340px}.orbit-b{height:370px}.orbit-c{width:390px}.crystal{width:205px;height:235px}.crystal-m{font-size:135px}}
