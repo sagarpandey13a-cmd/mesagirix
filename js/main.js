@@ -151,18 +151,29 @@
     start();
   }
 
-  /* contact: write an email in the visitor's own mail app (no backend) */
-  function brief() {
-    const form = $('#brief'), link = $('.mail');
-    if (!form || !link) return;
+  /* contact: the address lives in js/contact.js; the form writes a mail in the visitor's own app */
+  function contact() {
+    const to = (window.MESAGIRIX_MAIL || '').trim();
+    const form = $('#brief');
+    if (to) $$('[data-mail]').forEach(a => {
+      a.href = `mailto:${to}`;
+      a.textContent = to;
+    });
+    if (!form) return;
+    const send = $('button[type=submit]', form);
+    if (!to) {
+      send.disabled = true;
+      send.firstChild.textContent = 'Email is being set up';
+    }
     form.addEventListener('submit', e => {
       e.preventDefault();
+      if (!to) return;
       const d = new FormData(form);
       const body = `Hello MESAGIRIX,\n\nName: ${d.get('name') || ''}\nI need help with: ${d.getAll('need').join(', ') || 'Not sure yet'}\n\n${d.get('about') || ''}`;
-      location.href = `${link.getAttribute('href')}?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:${to}?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(body)}`;
     });
   }
 
-  nav(); scroll(); magnet(); monolith(); brief();
+  nav(); scroll(); magnet(); monolith(); contact();
   $$('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
 })();

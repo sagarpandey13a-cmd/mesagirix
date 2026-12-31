@@ -7,4 +7,4 @@ Static multi-page studio website: plain HTML, CSS and JavaScript. No build step,
 - Fonts are self-hosted in `assets/fonts` (SIL Open Font License, licence files included)
 - Contact uses a mailto link; there is no form backend
 - Work shown is concept work and is labelled as such
-- Before launch: replace the placeholder contact address in the HTML files
+- Contact address: set it once in `js/contact.js`
