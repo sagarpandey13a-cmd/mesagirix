@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sagarpandey13a-cmd.github.io/mesagirix/sitemap.xml

@@ -1,14 +1,10 @@
-# MESAGIRIX Homepage Starter
+# MESAGIRIX
 
-A responsive, dark futuristic agency homepage built with plain HTML, CSS and JavaScript.
+Static multi-page studio website: plain HTML, CSS and JavaScript. No build step, no dependencies.
 
-## Preview locally
-Open `index.html` in a browser. No build step is required.
-
-## Before launch
-- Replace `hello@mesagirix.in` with the confirmed business email (or connect a real enquiry form).
-- Replace concept portfolio cards with genuine work as it becomes available. They are explicitly labelled as concepts.
-- Add final domain, privacy policy and terms once business details are confirmed.
-- Configure GitHub Pages: repository Settings → Pages → Deploy from a branch → `main` / `/ (root)`.
-
-This is a static front-end starter. It does not include a backend, database, analytics or form processing.
+- Pages: index, studio, services, work, contact
+- `css/style.css` design system, `js/main.js` motion and the canvas hero
+- Fonts are self-hosted in `assets/fonts` (SIL Open Font License, licence files included)
+- Contact uses a mailto link; there is no form backend
+- Work shown is concept work and is labelled as such
+- Before launch: replace the placeholder contact address in the HTML files
