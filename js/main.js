@@ -174,6 +174,35 @@
     });
   }
 
-  nav(); scroll(); magnet(); monolith(); contact();
+
+  /* Service worlds: activate the focused chapter and add restrained pointer depth. */
+  function serviceWorlds() {
+    const cards = $('.service-card');
+    if (!cards.length) return;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => entries.forEach(entry => {
+        entry.target.classList.toggle('is-active', entry.isIntersecting);
+      }), { rootMargin: '-18% 0px -18% 0px', threshold: 0.08 });
+      cards.forEach(card => io.observe(card));
+    } else cards.forEach(card => card.classList.add('is-active'));
+    if (fine && !still) cards.forEach(card => {
+      const art = $('.service-art', card);
+      if (!art) return;
+      let frame = 0, px = 0, py = 0;
+      art.addEventListener('pointermove', e => {
+        const r = art.getBoundingClientRect();
+        px = ((e.clientX - r.left) / r.width - .5) * 7;
+        py = ((e.clientY - r.top) / r.height - .5) * -6;
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          art.style.transform = 'perspective(1000px) rotateX(' + py + 'deg) rotateY(' + px + 'deg)';
+          frame = 0;
+        });
+      });
+      art.addEventListener('pointerleave', () => { art.style.transform = ''; });
+    });
+  }
+
+  nav(); scroll(); magnet(); monolith(); serviceWorlds(); contact();
   $$('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
 })();
